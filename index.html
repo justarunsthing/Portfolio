@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Arun Pun — Full-stack .NET developer</title>
+    <meta
+      name="description"
+      content="Arun Pun — Full Stack .NET Developer. Scalable web apps, Azure microservices, Blazor, and AI-assisted engineering."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Outfit:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" href="assets/branding/ap-clean.png" type="image/png" />
+    <link rel="apple-touch-icon" href="assets/branding/ap-clean.png" />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="container nav-inner">
+        <a class="brand" href="#top" aria-label="Arun Pun — home">
+          <img
+            class="brand-mark"
+            src="assets/branding/ap-clean.png"
+            alt=""
+            width="28"
+            height="28"
+            decoding="async"
+          />
+          <span class="brand-text">Arun Pun</span>
+        </a>
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-controls="primary-nav"
+          aria-expanded="false"
+          aria-label="Menu"
+        >
+          <span class="nav-toggle-bars" aria-hidden="true"></span>
+        </button>
+        <nav aria-label="Primary">
+          <ul class="nav-list" id="primary-nav">
+            <li><a href="#top">Home</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#tech">Tech Stack</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="section profile" id="top" aria-labelledby="profile-name">
+        <div class="container">
+          <div class="section-head profile-head">
+            <span class="section-eyebrow">Profile</span>
+            <h1 class="profile-name" id="profile-name">Arun Pun</h1>
+          </div>
+          <div class="profile-copy">
+            <p>
+              Full Stack .NET Developer based in Reading, UK, with 5+ years of
+              hands-on experience building scalable, high-performance web
+              applications, cloud-native Azure microservices, and supporting
+              cross-platform mobile apps. Strong expertise in C#, .NET, ASP.NET
+              Core, Minimal APIs, CQRS, Blazor, SQL Server, and comprehensive
+              Azure cloud services.
+            </p>
+            <p>
+              Experienced in reverse-engineering legacy monoliths and building a
+              .NET microservice prototype to replace them, modelling legacy data
+              and migrating SQL Server structures to Cosmos DB, leveraging
+              AI-assisted engineering and vector-search tools, and driving mobile
+              app features.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="experience" aria-labelledby="experience-heading">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-eyebrow">Experience</span>
+            <h2 id="experience-heading">Professional experience</h2>
+          </div>
+
+          <div class="timeline">
+            <article class="job">
+              <header class="job-header">
+                <h3 class="job-title">Full Stack Software Engineer</h3>
+                <p class="job-meta">
+                  <span class="job-org">Vosaio</span>
+                  <span class="job-sep">·</span>
+                  <span class="job-place">London, UK (Hybrid)</span>
+                  <span class="job-sep">·</span>
+                  <time datetime="2026-07">07/2026 – Present</time>
+                </p>
+              </header>
+              <ul class="job-bullets">
+                <li>
+                  <strong>Legacy Systems &amp; Analysis:</strong> Conducted
+                  deep-dive analysis into the legacy Visual FoxPro booking
+                  system, reverse-engineering complex business logic around
+                  workflow statuses, multi-currency price and margin
+                  calculations, seasonal pricing rules, room allocation
+                  algorithms, and rights/grants security structures. Produced
+                  detailed entity-relationship diagrams (ERDs) and architectural
+                  markdown documentation that will become the reference for
+                  migration planning and knowledge transfer across the
+                  engineering team.
+                </li>
+                <li>
+                  <strong>Core Microservices &amp; Architecture:</strong>
+                  Designed and built a Booking Prototype from the ground up
+                  using modern .NET Minimal APIs and the CQRS pattern. Developed
+                  clean, well-documented endpoints for creating and managing
+                  group bookings, person and person-type entities, and
+                  supporting data lookups. Integrated Microsoft Entra ID for
+                  robust authentication and authorization across all minimal API
+                  endpoints, ensuring secure access control from day one.
+                </li>
+                <li>
+                  <strong>AI-Native Vector Brain &amp; Azure Search:</strong>
+                  Contributed significantly to the development of an internal
+                  LLM-powered “AI brain” that leverages over 15 years of
+                  historical booking data. Mapped and transformed legacy booking
+                  records into a vector database, integrating Azure OpenAI and
+                  Azure AI Search. The system ingests incoming quotations,
+                  extracts travel parameters, applies rule-based business logic,
+                  and generates optimized itineraries, with the vector store and
+                  AI brain kept internal and not exposed externally.
+                </li>
+                <li>
+                  <strong
+                    >AI-Assisted Development &amp; MCP Integration:</strong
+                  >
+                  Championed the use of modern AI coding tools (Cursor)
+                  connected via Model Context Protocol (MCP). Connected the
+                  assistants to an overnight copy of the production database,
+                  used for reference and as a sandbox we can write to, so they
+                  could query booking life-cycle schemas and check data parity
+                  while each microservice slice was built.
+                </li>
+                <li>
+                  <strong>UI Delivery &amp; Supporting Tooling:</strong>
+                  Authored a suite of interactive Blazor UI components that
+                  consume the minimal lookup APIs. These components allow users
+                  to create bookings, edit booking headers, manage and update
+                  person-type definitions, and perform detailed room breakdown
+                  calculations. Engineered a flexible product search pipeline
+                  supporting multi-parameter searches with dynamically projected
+                  table column layouts. Additionally built an
+                  environment-switching tool that enables side-by-side product
+                  search queries against production and test environments for
+                  rapid validation.
+                </li>
+                <li>
+                  <strong>Mobile &amp; Support Integrations:</strong> Maintained
+                  and enhanced the company’s Android (APK) and iOS (TestFlight)
+                  mobile applications using Cursor AI. Delivered improvements to
+                  application lifecycle management, implemented dynamic branding
+                  customization, resolved Google Play Console compliance issues,
+                  and introduced dual-brand logo toggle flows. Integrated the
+                  Intercom SDK to provide two-way in-app support chat
+                  functionality specifically tailored for tour leaders in the
+                  field.
+                </li>
+              </ul>
+            </article>
+
+            <article class="job">
+              <header class="job-header">
+                <h3 class="job-title">Full Stack Developer</h3>
+                <p class="job-meta">
+                  <span class="job-org">Starkwood Media Group</span>
+                  <span class="job-sep">·</span>
+                  <time datetime="2021-11">11/2021 – 07/2026</time>
+                </p>
+              </header>
+              <ul class="job-bullets">
+                <li>
+                  <strong>Cloud Infrastructure &amp; Azure Ecosystem:</strong>
+                  Owned end-to-end management of cloud infrastructure and
+                  production deployments on Microsoft Azure. Configured and
+                  maintained Azure App Service Plans, Web Apps, Azure Service
+                  Bus for reliable asynchronous messaging, Azure Cache for Redis
+                  for high-performance caching, Cosmos DB for flexible NoSQL
+                  storage, Azure SQL databases, and Azure Blob Storage for media
+                  asset handling at scale.
+                </li>
+                <li>
+                  <strong>DevOps, Security &amp; Monitoring:</strong>
+                  Established and maintained Azure DevOps repositories,
+                  pull-request workflows, and fully automated CI/CD pipelines.
+                  Implemented Microsoft Entra ID for application authentication
+                  and authorization. Managed Azure Key Vaults for secure secrets
+                  storage and configured comprehensive monitoring including
+                  automated web-app metric alerts, threshold-based rules, and
+                  Service Health notifications to ensure high availability.
+                </li>
+                <li>
+                  <strong>Codebase Modernization:</strong> Played a key role in
+                  migrating multiple legacy .NET Framework applications to
+                  modern .NET. Transitioned UI layers to Razor Pages and Blazor,
+                  migrated relational SQL Server data structures to Cosmos DB
+                  where appropriate, and introduced Redis caching and indexing
+                  strategies that delivered measurable performance gains across
+                  the platform.
+                </li>
+                <li>
+                  <strong>AI Product Integration (AutoWritePro):</strong>
+                  Designed and built AutoWritePro, an AI-powered vehicle sales
+                  pitch generator. Integrated the OpenAI API to automatically
+                  produce high-quality, dealer-branded listing content,
+                  significantly reducing manual content creation time for
+                  automotive clients and improving listing consistency.
+                </li>
+                <li>
+                  <strong>Performance Optimization:</strong> Led a major
+                  performance overhaul of the dynamic vehicle advert portal.
+                  Implemented infinite scroll, SignalR real-time updates, and
+                  Handlebars templating, resulting in an 87% reduction in
+                  initial page load times (from approximately 40 seconds down to
+                  ~5 seconds). This directly improved user experience and
+                  conversion metrics for dealers.
+                </li>
+                <li>
+                  <strong>Reporting &amp; Automation Platforms:</strong>
+                  Developed an automated monthly Google Analytics reporting
+                  system using Akka.NET actors. The system generated branded PDF
+                  reports via PDFSharp-MigraDoc and distributed them to over 500
+                  dealers every month. Additionally built custom high-throughput
+                  alert platforms and interactive reporting dashboards
+                  leveraging Cosmos DB and Chart.js.
+                </li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="projects" aria-labelledby="projects-heading">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-eyebrow">Projects</span>
+            <h2 id="projects-heading">Personal Projects</h2>
+            <p>
+              Open a card for the longer story, or jump
+              straight to Live / GitHub.
+            </p>
+          </div>
+          <div class="project-grid" id="project-grid">
+            <noscript>
+              <p>
+                Enable JavaScript to browse project details, or visit
+                <a href="https://github.com/justarunsthing">GitHub</a>.
+              </p>
+            </noscript>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="education" aria-labelledby="education-heading">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-eyebrow">Education</span>
+            <h2 id="education-heading">Education</h2>
+          </div>
+          <div class="edu-list">
+            <article class="edu-item">
+              <h3 class="edu-title">
+                BSc (Hons) in Computing &amp; IT (Software)
+              </h3>
+              <p class="edu-meta">
+                The Open University, Milton Keynes
+                <span class="job-sep">·</span>
+                <time datetime="2018-10">10/2018 – 12/2024</time>
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="tech" aria-labelledby="tech-heading">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-eyebrow">Tech Stack</span>
+            <h2 id="tech-heading">Skills &amp; technologies</h2>
+            <p>
+              From the CV key skills — languages, Azure, DevOps, AI tooling, and
+              mobile support.
+            </p>
+          </div>
+          <div class="tech-groups">
+            <div class="tech-group">
+              <h3>Frontend</h3>
+              <ul>
+                <li>Blazor Server</li>
+                <li>Blazor WebAssembly</li>
+                <li>Razor Pages</li>
+                <li>ASP.NET MVC</li>
+              </ul>
+            </div>
+            <div class="tech-group">
+              <h3>Backend</h3>
+              <ul>
+                <li>C#</li>
+                <li>.NET</li>
+                <li>ASP.NET Core</li>
+                <li>Minimal APIs</li>
+                <li>SignalR</li>
+                <li>Akka.NET</li>
+              </ul>
+            </div>
+            <div class="tech-group">
+              <h3>Data access &amp; databases</h3>
+              <ul>
+                <li>Entity Framework Core</li>
+                <li>Dapper</li>
+                <li>SQL Server / Azure SQL</li>
+                <li>Cosmos DB</li>
+                <li>Redis</li>
+                <li>Vector databases</li>
+              </ul>
+            </div>
+            <div class="tech-group">
+              <h3>Architecture</h3>
+              <ul>
+                <li>CQRS</li>
+                <li>Microservices</li>
+                <li>Domain-Driven Design (DDD)</li>
+                <li>Data modelling</li>
+                <li>SOLID</li>
+                <li>OOP</li>
+                <li>Asynchronous programming</li>
+                <li>Agile / Scrum</li>
+              </ul>
+            </div>
+            <div class="tech-group">
+              <h3>Cloud / Azure</h3>
+              <ul>
+                <li>Azure App Services</li>
+                <li>Azure Service Bus</li>
+                <li>Azure Blob Storage</li>
+                <li>Azure Key Vault</li>
+                <li>Microsoft Entra ID</li>
+                <li>Azure AI Search</li>
+                <li>Service Health &amp; alerts</li>
+              </ul>
+            </div>
+            <div class="tech-group">
+              <h3>Tools / DevOps</h3>
+              <ul>
+                <li>Azure DevOps</li>
+                <li>GitHub Actions</li>
+                <li>Bicep</li>
+                <li>Git</li>
+                <li>Visual Studio</li>
+              </ul>
+            </div>
+            <div class="tech-group">
+              <h3>AI &amp; automation</h3>
+              <ul>
+                <li>Cursor AI</li>
+                <li>Model Context Protocol (MCP)</li>
+                <li>OpenAI API / Azure OpenAI</li>
+                <li>PDFSharp-MigraDoc</li>
+              </ul>
+            </div>
+            <div class="tech-group">
+              <h3>Mobile &amp; support</h3>
+              <ul>
+                <li>Android (Google Play Console)</li>
+                <li>iOS (TestFlight)</li>
+                <li>Intercom SDK</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="contact" aria-labelledby="contact-heading">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-eyebrow">Contact</span>
+            <h2 id="contact-heading">Get in touch</h2>
+            <p>Prefer email for work conversations.</p>
+          </div>
+          <div class="contact-panel">
+            <a class="contact-method" href="mailto:punarun@hotmail.com">
+              <strong>Email</strong>
+              <span>punarun@hotmail.com</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-meta">
+          <p class="footer-copy">© 2026 Arun Pun. All rights reserved.</p>
+        </div>
+        <p class="footer-wordmark">
+          <img
+            src="assets/branding/arun-pun-wordmark.png"
+            alt="Arun Pun"
+            width="180"
+            height="48"
+            decoding="async"
+          />
+        </p>
+        <div class="footer-links">
+          <a
+            class="footer-icon-link"
+            href="https://github.com/justarunsthing"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub profile"
+            title="GitHub"
+          >
+            <svg
+              class="footer-icon"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path
+                fill="currentColor"
+                d="M12 2C6.477 2 2 6.586 2 12.253c0 4.537 2.865 8.379 6.839 9.726.5.094.682-.222.682-.493 0-.243-.009-.888-.014-1.743-2.782.617-3.369-1.37-3.369-1.37-.455-1.18-1.11-1.494-1.11-1.494-.908-.635.069-.622.069-.622 1.003.072 1.531 1.052 1.531 1.052.892 1.56 2.341 1.11 2.91.849.091-.66.35-1.11.636-1.366-2.22-.258-4.555-1.136-4.555-5.056 0-1.117.388-2.031 1.025-2.747-.103-.257-.445-1.292.097-2.693 0 0 .837-.274 2.742 1.048A9.32 9.32 0 0 1 12 6.91a9.32 9.32 0 0 1 2.504.345c1.904-1.322 2.74-1.048 2.74-1.048.543 1.401.201 2.436.099 2.693.64.716 1.023 1.63 1.023 2.747 0 3.93-2.338 4.795-4.566 5.048.359.316.679.94.679 1.896 0 1.368-.012 2.471-.012 2.807 0 .273.18.592.688.491C19.138 20.627 22 16.787 22 12.253 22 6.586 17.523 2 12 2z"
+              />
+            </svg>
+          </a>
+          <a
+            class="footer-icon-link"
+            href="#contact"
+            aria-label="Contact"
+            title="Contact"
+          >
+            <svg
+              class="footer-icon"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path
+                fill="currentColor"
+                d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5L4 8V6l8 5 8-5v2z"
+              />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <div
+      class="modal-backdrop"
+      id="project-modal"
+      role="presentation"
+      aria-hidden="true"
+    >
+      <div
+        class="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modal-title"
+        tabindex="-1"
+      >
+        <button type="button" class="modal-close" aria-label="Close dialog">
+          ×
+        </button>
+        <h2 id="modal-title">Project</h2>
+        <p class="modal-desc" id="modal-desc"></p>
+        <h3>Highlights</h3>
+        <ul class="modal-highlights" id="modal-highlights"></ul>
+        <h3>Tech used</h3>
+        <div class="modal-tech" id="modal-tech"></div>
+        <div class="modal-actions">
+          <a
+            class="btn btn-accent"
+            id="modal-live"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Live demo</a
+          >
+          <a
+            class="btn btn-secondary"
+            id="modal-github"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            >GitHub</a
+          >
+        </div>
+      </div>
+    </div>
+
+    <script src="js/projects.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>
