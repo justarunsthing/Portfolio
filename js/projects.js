@@ -38,8 +38,8 @@ window.PORTFOLIO_PROJECTS = [
     tech: ["Blazor WASM", ".NET 8", "TMDB", "Netlify"],
     liveUrl: "https://justarunsthing-moviepro.netlify.app/",
     githubUrl: "https://github.com/justarunsthing/MovieProBlazor",
-    image: "assets/movieproblazor.svg",
-    imageAlt: "Abstract film-strip placeholder for MovieProBlazor",
+    image: "assets/movieproblazor.jpg",
+    imageAlt: "MovieProBlazor home hero with Now Playing, Popular, and Favourites",
   },
   {
     id: "blog",
@@ -56,7 +56,7 @@ window.PORTFOLIO_PROJECTS = [
     tech: [".NET 9", "MVC", "PostgreSQL", "Identity"],
     liveUrl: "https://justarunsthing-tech-blog.onrender.com",
     githubUrl: "https://github.com/justarunsthing/Blog",
-    image: "assets/blog.svg",
-    imageAlt: "Abstract article-lines placeholder for the Blog project",
+    image: "assets/blog.jpg",
+    imageAlt: "justarunsthing blog home with search hero and latest posts section",
   },
 ];

@@ -25,12 +25,12 @@ Then visit `http://127.0.0.1:5173` (default port in `serve.js`).
 
 | File | Role |
 | --- | --- |
-| `index.html` | Profile, Experience, Projects, Education, Tech Stack, Contact |
+| `index.html` | Profile, Projects, Experience, Tech Stack, Education, Contact |
 | `contact.html` | Redirect to `index.html#contact` |
 | `css/styles.css` | Layout and theme |
 | `js/projects.js` | **Project data** (edit this to add work) |
 | `js/main.js` | Cards, modal, nav |
-| `assets/` | Project thumbnails (SVG placeholders) |
+| `assets/` | Project card screenshots (JPG) + branding |
 | `assets/branding/` | AP mark, wordmark, optional pixel mark |
 
 ## Add a project
@@ -48,7 +48,7 @@ Then visit `http://127.0.0.1:5173` (default port in `serve.js`).
   tech: ["Tech1", "Tech2", "Tech3"], // 2–4 badges on the card
   liveUrl: "https://…",
   githubUrl: "https://github.com/…",
-  image: "assets/your-image.svg",   // optional
+  image: "assets/your-image.jpg",   // optional
   imageAlt: "Short alt text",       // optional
 }
 ```
