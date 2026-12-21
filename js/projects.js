@@ -59,4 +59,40 @@ window.PORTFOLIO_PROJECTS = [
     image: "assets/blog.jpg",
     imageAlt: "justarunsthing blog home with search hero and latest posts section",
   },
+  {
+    id: "relay",
+    name: "Relay",
+    oneLiner: "Real-time collaborative board: Blazor WebAssembly, REST writes, and SignalR updates on PostgreSQL.",
+    description:
+      "A collaborative kanban board hosted as one ASP.NET Core process: the Blazor WebAssembly client, the REST API, and the SignalR hub. REST is the only write path; after a card write succeeds, the handler broadcasts to that board's SignalR group. PostgreSQL stores the boards. A visitor can open the shared Q1 Launch Plan demo as Mia or Sam without creating an account.",
+    highlights: [
+      "Live demo board opens as Mia or Sam without an account",
+      "Card create, update, delete, and move persist through REST, then broadcast",
+      "Presence lists each viewer once, however many tabs they have open",
+      "A dropped connection keeps the board on screen, then resyncs from BoardState",
+    ],
+    tech: [".NET 10", "Blazor WASM", "SignalR", "PostgreSQL"],
+    liveUrl: "https://justarunsthing-relay.onrender.com/",
+    githubUrl: "https://github.com/justarunsthing/Relay",
+    image: "assets/relay.jpg",
+    imageAlt: "Relay landing page with the live demo and a preview of the board",
+  },
+  {
+    id: "aeon-registry",
+    name: "Aeon Registry",
+    oneLiner: ".NET 10 minimal API for a field catalog, with a public site story and a bearer-only internal narrative.",
+    description:
+      "An ASP.NET Core minimal API on .NET 10 for a fictional field catalog. Seven sites are seeded; each has a public narrative and an internal one that anonymous callers never receive. PostgreSQL stores the sites, artifacts, images, and catalog notes. Identity issues bearer tokens, and the live portal links to the covert sites map and Swagger.",
+    highlights: [
+      "Public site reads omit InternalNarrative; private reads require a bearer token",
+      "Artifact images are public; uploading one requires a signed-in user",
+      "Seven seeded sites, with a portal, covert sites map, and Swagger UI",
+      "Identity roles and bearer tokens, with built-in register and reset routes blocked",
+    ],
+    tech: [".NET 10", "Minimal APIs", "PostgreSQL", "Identity"],
+    liveUrl: "https://justarunsthing-aeon-registry.onrender.com/index.html",
+    githubUrl: "https://github.com/justarunsthing/AeonRegistryAPI",
+    image: "assets/aeon-registry.jpg",
+    imageAlt: "Aeon Registry portal with links to the covert sites map and API documentation",
+  },
 ];
