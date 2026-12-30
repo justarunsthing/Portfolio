@@ -97,7 +97,7 @@ window.PORTFOLIO_PROJECTS = [
   },
   {
     id: "movieproblazor",
-    name: "MovieProBlazor",
+    name: "MoviePro",
     oneLiner: "Blazor WebAssembly movie browser with TMDB search, favourites, and a Netlify edge proxy for the API key.",
     description:
       "A finished Blazor WASM client for browsing movies via The Movie Database: lists, search, detail, trailer, and cast. Favourites persist in localStorage. The published Netlify site proxies TMDB through an edge function so the API token never ships to the browser.",
@@ -111,6 +111,6 @@ window.PORTFOLIO_PROJECTS = [
     liveUrl: "https://justarunsthing-moviepro.netlify.app/",
     githubUrl: "https://github.com/justarunsthing/MovieProBlazor",
     image: "assets/movieproblazor.jpg",
-    imageAlt: "MovieProBlazor home hero with Now Playing, Popular, and Favourites",
+    imageAlt: "MoviePro home hero with Now Playing, Popular, and Favourites",
   },
 ];
