@@ -29,7 +29,7 @@ Then visit `http://127.0.0.1:5173` (default port in `serve.js`).
 | `contact.html` | Redirect to `index.html#contact` |
 | `css/styles.css` | Layout and theme |
 | `js/projects.js` | **Project and coding-challenge data** (edit this to add work) |
-| `js/main.js` | Cards, modal, nav |
+| `js/main.js` | Cards, project modal, challenge-versions modal, nav |
 | `assets/` | Project card screenshots (JPG) + branding |
 | `assets/branding/` | AP mark, wordmark, optional pixel mark |
 
@@ -56,7 +56,7 @@ Then visit `http://127.0.0.1:5173` (default port in `serve.js`).
 3. Optionally drop a thumbnail into `assets/` and point `image` at it.
 4. Refresh the page — no markup changes required.
 
-Live and GitHub links appear on each card and again in the details modal. Escape, outside click, and the close button dismiss the modal.
+Live and GitHub links appear on each personal-project card and again in the details modal. Coding Challenges shows one FizzBuzz card; opening it lists the JavaScript, MVC, and Blazor versions with their Live and GitHub links. Escape, outside click, and the close button dismiss both modals.
 
 ## Deploy
 
