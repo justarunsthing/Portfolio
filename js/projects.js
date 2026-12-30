@@ -72,7 +72,7 @@ window.PORTFOLIO_PROJECTS = [
       "CI runs SQL cutover tests; promote requires a production reviewer",
     ],
     tech: [".NET 10", "Azure App Service", "Bicep", "SQL Server"],
-    screenshotsUrl: "https://github.com/justarunsthing/NorthlineDesk#recorded-on-23-november-2026",
+    screenshotsUrl: "https://github.com/justarunsthing/NorthlineDesk/blob/main/README.md#user-content-recorded-on-23-november-2026",
     githubUrl: "https://github.com/justarunsthing/NorthlineDesk",
     image: "assets/northlinedesk.svg",
     imageAlt: "Abstract diagram suggesting a desk cutover with match and staging slots",
