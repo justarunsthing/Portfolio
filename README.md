@@ -69,4 +69,4 @@ Any static host works: GitHub Pages, Netlify, Vercel, Azure Static Web Apps. Pub
 - Aeon Registry: https://justarunsthing-aeon-registry.onrender.com/index.html
 - NorthlineDesk: https://nldesk-nar6kqrn.azurewebsites.net/Match.aspx?invoice=INV-1001
 - Blog: https://justarunsthing-tech-blog.onrender.com
-- MovieProBlazor: https://justarunsthing-moviepro.netlify.app/
+- MoviePro: https://justarunsthing-moviepro.netlify.app/
