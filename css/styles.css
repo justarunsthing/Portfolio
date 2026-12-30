@@ -562,6 +562,14 @@ a:hover {
   object-fit: cover;
 }
 
+.project-card-media--contain {
+  background: #000;
+}
+
+.project-card-media--contain img {
+  object-fit: contain;
+}
+
 .project-card-body {
   display: flex;
   flex-direction: column;

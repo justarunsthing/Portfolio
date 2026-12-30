@@ -2,7 +2,9 @@
   "use strict";
 
   const projects = window.PORTFOLIO_PROJECTS || [];
+  const challenges = window.PORTFOLIO_CHALLENGES || [];
   const grid = document.getElementById("project-grid");
+  const challengeGrid = document.getElementById("challenge-grid");
   const backdrop = document.getElementById("project-modal");
   const modal = backdrop ? backdrop.querySelector(".modal") : null;
   const navToggle = document.querySelector(".nav-toggle");
@@ -31,54 +33,62 @@
     );
   }
 
-  function renderCards() {
-    if (!grid) return;
-    if (!projects.length) {
-      grid.innerHTML = "<p>No projects listed yet.</p>";
+  function cardHtml(p) {
+    const mediaClass =
+      p.imageFit === "contain"
+        ? "project-card-media project-card-media--contain"
+        : "project-card-media";
+    const img = p.image
+      ? '<div class="' +
+        mediaClass +
+        '"><img src="' +
+        escapeHtml(p.image) +
+        '" alt="' +
+        escapeHtml(p.imageAlt || "") +
+        '" loading="lazy" width="640" height="360"></div>'
+      : '<div class="project-card-media" aria-hidden="true"></div>';
+
+    return (
+      '<article class="project-card" data-project-id="' +
+      escapeHtml(p.id) +
+      '" tabindex="0" role="button" aria-haspopup="dialog" aria-label="' +
+      escapeHtml(p.name) +
+      ' — open details">' +
+      img +
+      '<div class="project-card-body">' +
+      "<h3>" +
+      escapeHtml(p.name) +
+      "</h3>" +
+      '<p class="one-liner">' +
+      escapeHtml(p.oneLiner) +
+      "</p>" +
+      badgesHtml(p.tech || []) +
+      '<div class="card-actions">' +
+      '<a class="btn btn-accent btn-sm" href="' +
+      escapeHtml(p.liveUrl) +
+      '" target="_blank" rel="noopener noreferrer" data-card-link>Live</a>' +
+      '<a class="btn btn-secondary btn-sm" href="' +
+      escapeHtml(p.githubUrl) +
+      '" target="_blank" rel="noopener noreferrer" data-card-link>GitHub</a>' +
+      '<button type="button" class="btn btn-secondary btn-sm" data-details>Details</button>' +
+      "</div></div></article>"
+    );
+  }
+
+  function renderCards(target, items, emptyMessage) {
+    if (!target) return;
+    if (!items.length) {
+      target.innerHTML = "<p>" + emptyMessage + "</p>";
       return;
     }
-
-    grid.innerHTML = projects
-      .map((p) => {
-        const img = p.image
-          ? '<div class="project-card-media"><img src="' +
-            escapeHtml(p.image) +
-            '" alt="' +
-            escapeHtml(p.imageAlt || "") +
-            '" loading="lazy" width="640" height="360"></div>'
-          : '<div class="project-card-media" aria-hidden="true"></div>';
-
-        return (
-          '<article class="project-card" data-project-id="' +
-          escapeHtml(p.id) +
-          '" tabindex="0" role="button" aria-haspopup="dialog" aria-label="' +
-          escapeHtml(p.name) +
-          ' — open details">' +
-          img +
-          '<div class="project-card-body">' +
-          "<h3>" +
-          escapeHtml(p.name) +
-          "</h3>" +
-          '<p class="one-liner">' +
-          escapeHtml(p.oneLiner) +
-          "</p>" +
-          badgesHtml(p.tech || []) +
-          '<div class="card-actions">' +
-          '<a class="btn btn-accent btn-sm" href="' +
-          escapeHtml(p.liveUrl) +
-          '" target="_blank" rel="noopener noreferrer" data-card-link>Live</a>' +
-          '<a class="btn btn-secondary btn-sm" href="' +
-          escapeHtml(p.githubUrl) +
-          '" target="_blank" rel="noopener noreferrer" data-card-link>GitHub</a>' +
-          '<button type="button" class="btn btn-secondary btn-sm" data-details>Details</button>' +
-          "</div></div></article>"
-        );
-      })
-      .join("");
+    target.innerHTML = items.map(cardHtml).join("");
   }
 
   function getProject(id) {
-    return projects.find((p) => p.id === id);
+    return (
+      projects.find((p) => p.id === id) ||
+      challenges.find((p) => p.id === id)
+    );
   }
 
   function getFocusable(root) {
@@ -131,10 +141,10 @@
     openModal(card.getAttribute("data-project-id"));
   }
 
-  if (grid) {
-    renderCards();
+  function bindCardGrid(target) {
+    if (!target) return;
 
-    grid.addEventListener("click", (e) => {
+    target.addEventListener("click", (e) => {
       const link = e.target.closest("[data-card-link]");
       if (link) {
         e.stopPropagation();
@@ -150,7 +160,7 @@
       if (card) onCardActivate(card);
     });
 
-    grid.addEventListener("keydown", (e) => {
+    target.addEventListener("keydown", (e) => {
       if (e.target.closest("[data-card-link], [data-details]")) return;
       const card = e.target.closest(".project-card");
       if (!card) return;
@@ -159,6 +169,23 @@
         onCardActivate(card);
       }
     });
+  }
+
+  if (grid) {
+    renderCards(grid, projects, "No projects listed yet.");
+    bindCardGrid(grid);
+  }
+
+  if (challengeGrid) {
+    renderCards(challengeGrid, challenges, "No coding challenges listed yet.");
+    bindCardGrid(challengeGrid);
+  }
+
+  /* Cards are injected after first paint, so hash targets such as
+     contact.html → index.html#contact need a second scroll. */
+  if (location.hash) {
+    const hashTarget = document.querySelector(location.hash);
+    if (hashTarget) hashTarget.scrollIntoView();
   }
 
   if (backdrop && modal) {
