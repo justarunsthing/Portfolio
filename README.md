@@ -56,7 +56,7 @@ Then visit `http://127.0.0.1:5173` (default port in `serve.js`).
 3. Optionally drop a thumbnail into `assets/` and point `image` at it.
 4. Refresh the page — no markup changes required.
 
-Live and GitHub links appear on each personal-project card and again in the details modal. Coding Challenges shows one FizzBuzz card; opening it lists the JavaScript, MVC, and Blazor versions with their Live and GitHub links. Escape, outside click, and the close button dismiss both modals.
+Live and GitHub links appear on each personal-project card and again in the details modal. Coding Challenges shows one card per challenge; opening a card lists that challenge's JavaScript, MVC, and Blazor versions with their Live and GitHub links. Escape, outside click, and the close button dismiss both modals.
 
 ## Deploy
 
@@ -73,3 +73,6 @@ Any static host works: GitHub Pages, Netlify, Vercel, Azure Static Web Apps. Pub
 - FizzBuzz (JavaScript): https://justarunsthing-fizzbuzz.onrender.com/
 - FizzBuzz (MVC): https://justarunsthing-fizzbuzz-mvc.onrender.com/
 - FizzBuzz (Blazor): https://justarunsthing-fizzbuzz-blazor.onrender.com/
+- LoanShark (JavaScript): https://justarunsthing-loanshark.onrender.com
+- LoanShark (MVC): https://justarunsthing-loanshark-mvc.onrender.com
+- LoanShark (Blazor): https://justarunsthing-loanshark-blazor.onrender.com
