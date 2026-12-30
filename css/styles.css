@@ -629,23 +629,6 @@ a:hover {
   min-width: 3.5rem;
 }
 
-/* One main card in Coding Challenges; same card width as Personal Projects. */
-.challenge-grid--single {
-  grid-template-columns: minmax(0, 1fr);
-}
-
-@media (min-width: 640px) {
-  .challenge-grid--single {
-    grid-template-columns: minmax(0, calc((100% - 1.25rem) / 2));
-  }
-}
-
-@media (min-width: 960px) {
-  .challenge-grid--single {
-    grid-template-columns: minmax(0, calc((100% - 2.5rem) / 3));
-  }
-}
-
 /* —— Tech —— */
 .tech-groups {
   display: grid;

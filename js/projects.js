@@ -159,4 +159,41 @@ window.PORTFOLIO_CHALLENGES = [
       },
     ],
   },
+  {
+    id: "loanshark",
+    name: "LoanShark",
+    oneLiner: "Open the JavaScript, ASP.NET Core MVC, and Blazor WebAssembly versions.",
+    description:
+      "LoanShark implemented three ways — JavaScript, ASP.NET Core MVC, and Blazor WebAssembly.",
+    tech: ["JavaScript", "ASP.NET Core", "Blazor WASM"],
+    image: "assets/loanshark-logo.png",
+    imageAlt: "LoanShark app logo with a shark and the LoanShark wordmark",
+    imageFit: "contain",
+    versions: [
+      {
+        id: "loanshark-js",
+        name: "JavaScript",
+        oneLiner: "LoanShark in the browser with JavaScript.",
+        tech: ["JavaScript"],
+        liveUrl: "https://justarunsthing-loanshark.onrender.com",
+        githubUrl: "https://github.com/justarunsthing/LoanShark",
+      },
+      {
+        id: "loanshark-mvc",
+        name: "ASP.NET Core MVC",
+        oneLiner: "LoanShark as an ASP.NET Core MVC app.",
+        tech: ["ASP.NET Core", "MVC"],
+        liveUrl: "https://justarunsthing-loanshark-mvc.onrender.com",
+        githubUrl: "https://github.com/justarunsthing/LoanSharkMVC",
+      },
+      {
+        id: "loanshark-blazor",
+        name: "Blazor WebAssembly",
+        oneLiner: "LoanShark as a Blazor WebAssembly app.",
+        tech: ["Blazor WASM", ".NET"],
+        liveUrl: "https://justarunsthing-loanshark-blazor.onrender.com",
+        githubUrl: "https://github.com/justarunsthing/LoanSharkBlazor",
+      },
+    ],
+  },
 ];
