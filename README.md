@@ -57,7 +57,7 @@ Then visit `http://127.0.0.1:5173` (default port in `serve.js`).
 3. Optionally drop a thumbnail into `assets/` and point `image` at it.
 4. Refresh the page — no markup changes required.
 
-Live and GitHub links appear on each personal-project card that still has a live demo, and again in the details modal. A project without a live host omits the Live button; the modal can link to recorded screenshots instead. Coding Challenges shows one card per challenge; opening a card lists that challenge's JavaScript, MVC, and Blazor versions with their Live and GitHub links. Escape, outside click, and the close button dismiss both modals.
+Live and GitHub links appear on each personal-project card that still has a live demo, and again in the details modal. A project without a live host omits the Live button; the modal can link to recorded screenshots instead. OpsBound is a finished case study: the hosted Render demo is offline, so the card has GitHub and screenshots, and no Live button. Coding Challenges shows one card per challenge; opening a card lists that challenge's JavaScript, MVC, and Blazor versions with their Live and GitHub links. Escape, outside click, and the close button dismiss both modals.
 
 ## Deploy
 
