@@ -69,3 +69,4 @@ Any static host works: GitHub Pages, Netlify, Vercel, Azure Static Web Apps. Pub
 - Blog: https://justarunsthing-tech-blog.onrender.com
 - Relay: https://justarunsthing-relay.onrender.com/
 - Aeon Registry: https://justarunsthing-aeon-registry.onrender.com/index.html
+- TheBugTracker: https://justarunsthing-thebugtracker.onrender.com/

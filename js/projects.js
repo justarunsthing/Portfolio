@@ -95,4 +95,22 @@ window.PORTFOLIO_PROJECTS = [
     image: "assets/aeon-registry.jpg",
     imageAlt: "Aeon Registry portal with links to the covert sites map and API documentation",
   },
+  {
+    id: "thebugtracker",
+    name: "TheBugTracker",
+    oneLiner: "Multi-tenant bug tracker on .NET 10 with Blazor Interactive Auto, cookie auth, and company-isolated tickets.",
+    description:
+      "A multi-tenant bug tracker on .NET 10 with Blazor Interactive Auto. Companies share the app and never see each other's tickets. Identity uses cookie auth, PostgreSQL stores the work, and roles cover Admin, Project Manager, Developer, and Submitter. Tickets carry comments, attachments, and history; demo login lets a visitor try each role.",
+    highlights: [
+      "Each company is an isolated tenant; users, projects, and invites hang off the company",
+      "Cookie auth with Admin, Project Manager, Developer, and Submitter roles",
+      "Demo login signs in as Admin, Project Manager, Developer, or Submitter",
+      "Live on Render with PostgreSQL, MudBlazor UI, and Scalar API docs",
+    ],
+    tech: [".NET 10", "Blazor Auto", "PostgreSQL", "Identity"],
+    liveUrl: "https://justarunsthing-thebugtracker.onrender.com/",
+    githubUrl: "https://github.com/justarunsthing/TheBugTracker",
+    image: "assets/thebugtracker.jpg",
+    imageAlt: "The Bug Tracker home with hero, Try it Now, Login, and Register",
+  },
 ];
