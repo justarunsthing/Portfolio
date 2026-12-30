@@ -25,7 +25,7 @@ Then visit `http://127.0.0.1:5173` (default port in `serve.js`).
 
 | File | Role |
 | --- | --- |
-| `index.html` | Profile, Projects, Coding Challenges, Experience, Tech Stack, Education, Contact |
+| `index.html` | Profile, Projects, Experience, Tech Stack, Education, Coding Challenges, Contact |
 | `contact.html` | Redirect to `index.html#contact` |
 | `css/styles.css` | Layout and theme |
 | `js/projects.js` | **Project and coding-challenge data** (edit this to add work) |
