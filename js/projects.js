@@ -6,24 +6,6 @@
  */
 window.PORTFOLIO_PROJECTS = [
   {
-    id: "opsbound",
-    name: "OpsBound",
-    oneLiner: "Finished shop-operations case study: policy citations, human approval, and a Kafka stock exception. The hosted demo is offline.",
-    description:
-      "A finished .NET 10 console for a shop question or a sale that drops the stock. Chat cites the written policy and leaves a draft. A person approves before a command is published. A POS burst writes one low-stock row when the count crosses below 10, and a reorder waits for the same approval. Business Central is a mock. The Render demo is offline because the Redpanda Cloud trial ended. The app still runs locally with Docker Redpanda and Postgres. Recorded screenshots cover Reset, the Harbour Market question, Audit, and the low-stock exception.",
-    highlights: [
-      "Finished case study; the hosted Render demo is offline",
-      "Harbour Market chat cites policy files and leaves a pending draft",
-      "Approve publishes one command; Audit records command.applied",
-      "POS burst writes one low-stock row; a reorder stays pending",
-    ],
-    tech: [".NET 10", "Blazor Server", "Kafka", "PostgreSQL"],
-    screenshotsUrl: "https://github.com/justarunsthing/OpsBound/blob/main/README.md#user-content-recorded-walkthrough",
-    githubUrl: "https://github.com/justarunsthing/OpsBound",
-    image: "assets/opsbound.png",
-    imageAlt: "OpsBound Chat reply citing policy files for the Harbour Market invoice",
-  },
-  {
     id: "thebugtracker",
     name: "TheBugTracker",
     oneLiner: "Multi-tenant bug tracker on .NET 10 with Blazor Interactive Auto, cookie auth, and company-isolated tickets.",
@@ -94,6 +76,24 @@ window.PORTFOLIO_PROJECTS = [
     githubUrl: "https://github.com/justarunsthing/NorthlineDesk",
     image: "assets/northlinedesk.svg",
     imageAlt: "Abstract diagram suggesting a desk cutover with match and staging slots",
+  },
+  {
+    id: "opsbound",
+    name: "OpsBound",
+    oneLiner: "Finished shop-operations case study: policy citations, human approval, and a Kafka stock exception. The hosted demo is offline.",
+    description:
+      "A finished .NET 10 console for a shop question or a sale that drops the stock. Chat cites the written policy and leaves a draft. A person approves before a command is published. A POS burst writes one low-stock row when the count crosses below 10, and a reorder waits for the same approval. Business Central is a mock. The Render demo is offline because the Redpanda Cloud trial ended. The app still runs locally with Docker Redpanda and Postgres. Recorded screenshots cover Reset, the Harbour Market question, Audit, and the low-stock exception.",
+    highlights: [
+      "Finished case study; the hosted Render demo is offline",
+      "Harbour Market chat cites policy files and leaves a pending draft",
+      "Approve publishes one command; Audit records command.applied",
+      "POS burst writes one low-stock row; a reorder stays pending",
+    ],
+    tech: [".NET 10", "Blazor Server", "Kafka", "PostgreSQL"],
+    screenshotsUrl: "https://github.com/justarunsthing/OpsBound/blob/main/README.md#user-content-recorded-walkthrough",
+    githubUrl: "https://github.com/justarunsthing/OpsBound",
+    image: "assets/opsbound.jpg",
+    imageAlt: "OpsBound Chat with the Harbour Market invoice question, policy citations, and a pending draft",
   },
   {
     id: "blog",
