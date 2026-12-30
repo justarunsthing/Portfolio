@@ -316,6 +316,10 @@ a:hover {
   padding-bottom: clamp(1.75rem, 4vw, 2.5rem);
 }
 
+.btn[hidden] {
+  display: none !important;
+}
+
 .btn {
   display: inline-flex;
   align-items: center;

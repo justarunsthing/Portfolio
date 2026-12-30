@@ -1,8 +1,8 @@
 /**
  * Project data for the portfolio.
  * To add a project: append an object matching this shape, then refresh the page.
- * Required: id, name, oneLiner, description, highlights[], tech[], liveUrl, githubUrl
- * Optional: image (path under assets/), imageAlt
+ * Required: id, name, oneLiner, description, highlights[], tech[], githubUrl
+ * Optional: liveUrl, screenshotsUrl, image (path under assets/), imageAlt
  */
 window.PORTFOLIO_PROJECTS = [
   {
@@ -66,13 +66,13 @@ window.PORTFOLIO_PROJECTS = [
     description:
       "A depot invoice-matching desk kept as .NET Framework Web Forms while the decision behind it moves to a .NET 10 match service on Azure UK South. Shadow compare, human ticket before promotion, Bicep + GitHub Actions slot swap, and an MCP/agent harness that cannot read approval or run SQL.",
     highlights: [
-      "Live production match shows £612.00 approved and 6 unmatched after cutover",
+      "Recorded production match shows £612.00 approved and 6 unmatched after cutover",
       "ShadowGate blocks one-penny drift and unticketed disagreements",
       "Gatehouse fixtures reject shallow tests and out-of-bounds agent changes",
       "CI runs SQL cutover tests; promote requires a production reviewer",
     ],
     tech: [".NET 10", "Azure App Service", "Bicep", "SQL Server"],
-    liveUrl: "https://nldesk-nar6kqrn.azurewebsites.net/Match.aspx?invoice=INV-1001",
+    screenshotsUrl: "https://github.com/justarunsthing/NorthlineDesk#recorded-on-23-november-2026",
     githubUrl: "https://github.com/justarunsthing/NorthlineDesk",
     image: "assets/northlinedesk.svg",
     imageAlt: "Abstract diagram suggesting a desk cutover with match and staging slots",

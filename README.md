@@ -46,7 +46,8 @@ Then visit `http://127.0.0.1:5173` (default port in `serve.js`).
   description: "Two to four sentences for the modal.",
   highlights: ["Bullet one", "Bullet two"],
   tech: ["Tech1", "Tech2", "Tech3"], // 2–4 badges on the card
-  liveUrl: "https://…",
+  liveUrl: "https://…",            // optional; omit when there is no live demo
+  screenshotsUrl: "https://…",     // optional; shown in the details modal
   githubUrl: "https://github.com/…",
   image: "assets/your-image.jpg",   // optional
   imageAlt: "Short alt text",       // optional
@@ -56,7 +57,7 @@ Then visit `http://127.0.0.1:5173` (default port in `serve.js`).
 3. Optionally drop a thumbnail into `assets/` and point `image` at it.
 4. Refresh the page — no markup changes required.
 
-Live and GitHub links appear on each personal-project card and again in the details modal. Coding Challenges shows one card per challenge; opening a card lists that challenge's JavaScript, MVC, and Blazor versions with their Live and GitHub links. Escape, outside click, and the close button dismiss both modals.
+Live and GitHub links appear on each personal-project card that still has a live demo, and again in the details modal. A project without a live host omits the Live button; the modal can link to recorded screenshots instead. Coding Challenges shows one card per challenge; opening a card lists that challenge's JavaScript, MVC, and Blazor versions with their Live and GitHub links. Escape, outside click, and the close button dismiss both modals.
 
 ## Deploy
 
@@ -67,7 +68,6 @@ Any static host works: GitHub Pages, Netlify, Vercel, Azure Static Web Apps. Pub
 - TheBugTracker: https://justarunsthing-thebugtracker.onrender.com/
 - Relay: https://justarunsthing-relay.onrender.com/
 - Aeon Registry: https://justarunsthing-aeon-registry.onrender.com/index.html
-- NorthlineDesk: https://nldesk-nar6kqrn.azurewebsites.net/Match.aspx?invoice=INV-1001
 - Blog: https://justarunsthing-tech-blog.onrender.com
 - MoviePro: https://justarunsthing-moviepro.netlify.app/
 - FizzBuzz (JavaScript): https://justarunsthing-fizzbuzz.onrender.com/

@@ -77,9 +77,11 @@
       "</p>" +
       badgesHtml(p.tech || []) +
       '<div class="card-actions">' +
-      '<a class="btn btn-accent btn-sm" href="' +
-      escapeHtml(p.liveUrl) +
-      '" target="_blank" rel="noopener noreferrer" data-card-link>Live</a>' +
+      (p.liveUrl
+        ? '<a class="btn btn-accent btn-sm" href="' +
+          escapeHtml(p.liveUrl) +
+          '" target="_blank" rel="noopener noreferrer" data-card-link>Live</a>'
+        : "") +
       '<a class="btn btn-secondary btn-sm" href="' +
       escapeHtml(p.githubUrl) +
       '" target="_blank" rel="noopener noreferrer" data-card-link>GitHub</a>' +
@@ -188,8 +190,26 @@
     document.getElementById("modal-tech").innerHTML = badgesHtml(p.tech || []);
 
     const live = document.getElementById("modal-live");
+    const screenshots = document.getElementById("modal-screenshots");
     const gh = document.getElementById("modal-github");
-    live.href = p.liveUrl;
+    if (live) {
+      if (p.liveUrl) {
+        live.href = p.liveUrl;
+        live.hidden = false;
+      } else {
+        live.removeAttribute("href");
+        live.hidden = true;
+      }
+    }
+    if (screenshots) {
+      if (p.screenshotsUrl) {
+        screenshots.href = p.screenshotsUrl;
+        screenshots.hidden = false;
+      } else {
+        screenshots.removeAttribute("href");
+        screenshots.hidden = true;
+      }
+    }
     gh.href = p.githubUrl;
 
     showModal(projectBackdrop, projectModal);
