@@ -5,14 +5,22 @@
   const challenges = window.PORTFOLIO_CHALLENGES || [];
   const grid = document.getElementById("project-grid");
   const challengeGrid = document.getElementById("challenge-grid");
-  const backdrop = document.getElementById("project-modal");
-  const modal = backdrop ? backdrop.querySelector(".modal") : null;
+  const projectBackdrop = document.getElementById("project-modal");
+  const projectModal = projectBackdrop
+    ? projectBackdrop.querySelector(".modal")
+    : null;
+  const challengeBackdrop = document.getElementById("challenge-modal");
+  const challengeModal = challengeBackdrop
+    ? challengeBackdrop.querySelector(".modal")
+    : null;
   const navToggle = document.querySelector(".nav-toggle");
   const navList = document.getElementById("primary-nav");
   const header = document.querySelector(".site-header");
 
   let lastFocus = null;
   let focusable = [];
+  let activeBackdrop = null;
+  let activeModal = null;
 
   function escapeHtml(str) {
     return String(str)
@@ -33,28 +41,33 @@
     );
   }
 
-  function cardHtml(p) {
+  function mediaHtml(p) {
     const mediaClass =
       p.imageFit === "contain"
         ? "project-card-media project-card-media--contain"
         : "project-card-media";
-    const img = p.image
-      ? '<div class="' +
-        mediaClass +
-        '"><img src="' +
-        escapeHtml(p.image) +
-        '" alt="' +
-        escapeHtml(p.imageAlt || "") +
-        '" loading="lazy" width="640" height="360"></div>'
-      : '<div class="project-card-media" aria-hidden="true"></div>';
+    if (!p.image) {
+      return '<div class="project-card-media" aria-hidden="true"></div>';
+    }
+    return (
+      '<div class="' +
+      mediaClass +
+      '"><img src="' +
+      escapeHtml(p.image) +
+      '" alt="' +
+      escapeHtml(p.imageAlt || "") +
+      '" loading="lazy" width="640" height="360"></div>'
+    );
+  }
 
+  function cardHtml(p) {
     return (
       '<article class="project-card" data-project-id="' +
       escapeHtml(p.id) +
       '" tabindex="0" role="button" aria-haspopup="dialog" aria-label="' +
       escapeHtml(p.name) +
       ' — open details">' +
-      img +
+      mediaHtml(p) +
       '<div class="project-card-body">' +
       "<h3>" +
       escapeHtml(p.name) +
@@ -75,20 +88,43 @@
     );
   }
 
-  function renderCards(target, items, emptyMessage) {
+  function challengeCardHtml(c) {
+    return (
+      '<article class="project-card" data-challenge-id="' +
+      escapeHtml(c.id) +
+      '" tabindex="0" role="button" aria-haspopup="dialog" aria-label="' +
+      escapeHtml(c.name) +
+      ' — open versions">' +
+      mediaHtml(c) +
+      '<div class="project-card-body">' +
+      "<h3>" +
+      escapeHtml(c.name) +
+      "</h3>" +
+      '<p class="one-liner">' +
+      escapeHtml(c.oneLiner) +
+      "</p>" +
+      badgesHtml(c.tech || []) +
+      '<div class="card-actions">' +
+      '<button type="button" class="btn btn-secondary btn-sm" data-details>View versions</button>' +
+      "</div></div></article>"
+    );
+  }
+
+  function renderCards(target, items, emptyMessage, htmlFn) {
     if (!target) return;
     if (!items.length) {
       target.innerHTML = "<p>" + emptyMessage + "</p>";
       return;
     }
-    target.innerHTML = items.map(cardHtml).join("");
+    target.innerHTML = items.map(htmlFn).join("");
   }
 
   function getProject(id) {
-    return (
-      projects.find((p) => p.id === id) ||
-      challenges.find((p) => p.id === id)
-    );
+    return projects.find((p) => p.id === id);
+  }
+
+  function getChallenge(id) {
+    return challenges.find((c) => c.id === id);
   }
 
   function getFocusable(root) {
@@ -99,12 +135,50 @@
     ).filter((el) => !el.hasAttribute("disabled") && el.offsetParent !== null);
   }
 
-  function openModal(id) {
+  function challengeVersionsHtml(versions) {
+    return (versions || [])
+      .map((v) => {
+        return (
+          '<article class="challenge-version">' +
+          '<h3 class="challenge-version-title">' +
+          escapeHtml(v.name) +
+          "</h3>" +
+          '<p class="challenge-version-copy">' +
+          escapeHtml(v.oneLiner || "") +
+          "</p>" +
+          badgesHtml(v.tech || []) +
+          '<div class="modal-actions">' +
+          '<a class="btn btn-accent" href="' +
+          escapeHtml(v.liveUrl) +
+          '" target="_blank" rel="noopener noreferrer">Live demo</a>' +
+          '<a class="btn btn-secondary" href="' +
+          escapeHtml(v.githubUrl) +
+          '" target="_blank" rel="noopener noreferrer">GitHub</a>' +
+          "</div></article>"
+        );
+      })
+      .join("");
+  }
+
+  function showModal(backdrop, modal) {
     if (!backdrop || !modal) return;
+    lastFocus = document.activeElement;
+    activeBackdrop = backdrop;
+    activeModal = modal;
+
+    backdrop.classList.add("is-open");
+    backdrop.setAttribute("aria-hidden", "false");
+    document.body.classList.add("modal-open");
+
+    focusable = getFocusable(modal);
+    const closeBtn = modal.querySelector(".modal-close");
+    (closeBtn || focusable[0] || modal).focus();
+  }
+
+  function openProjectModal(id) {
+    if (!projectBackdrop || !projectModal) return;
     const p = getProject(id);
     if (!p) return;
-
-    lastFocus = document.activeElement;
 
     document.getElementById("modal-title").textContent = p.name;
     document.getElementById("modal-desc").textContent = p.description;
@@ -118,31 +192,40 @@
     live.href = p.liveUrl;
     gh.href = p.githubUrl;
 
-    backdrop.classList.add("is-open");
-    backdrop.setAttribute("aria-hidden", "false");
-    document.body.classList.add("modal-open");
+    showModal(projectBackdrop, projectModal);
+  }
 
-    focusable = getFocusable(modal);
-    const closeBtn = modal.querySelector(".modal-close");
-    (closeBtn || focusable[0] || modal).focus();
+  function openChallengeModal(id) {
+    if (!challengeBackdrop || !challengeModal) return;
+    const c = getChallenge(id);
+    if (!c) return;
+
+    document.getElementById("challenge-modal-title").textContent = c.name;
+    document.getElementById("challenge-modal-desc").textContent =
+      c.description || c.oneLiner || "";
+    document.getElementById("challenge-modal-versions").innerHTML =
+      challengeVersionsHtml(c.versions);
+
+    showModal(challengeBackdrop, challengeModal);
   }
 
   function closeModal() {
-    if (!backdrop || !backdrop.classList.contains("is-open")) return;
-    backdrop.classList.remove("is-open");
-    backdrop.setAttribute("aria-hidden", "true");
+    if (!activeBackdrop || !activeBackdrop.classList.contains("is-open")) return;
+    activeBackdrop.classList.remove("is-open");
+    activeBackdrop.setAttribute("aria-hidden", "true");
     document.body.classList.remove("modal-open");
+    activeBackdrop = null;
+    activeModal = null;
     if (lastFocus && typeof lastFocus.focus === "function") {
       lastFocus.focus();
     }
   }
 
-  function onCardActivate(card) {
-    openModal(card.getAttribute("data-project-id"));
-  }
-
-  function bindCardGrid(target) {
+  function bindCardGrid(target, options) {
     if (!target) return;
+    const cardSelector = options.cardSelector;
+    const idAttr = options.idAttr;
+    const open = options.open;
 
     target.addEventListener("click", (e) => {
       const link = e.target.closest("[data-card-link]");
@@ -151,34 +234,58 @@
         return;
       }
       const details = e.target.closest("[data-details]");
-      const card = e.target.closest(".project-card");
+      const card = e.target.closest(cardSelector);
       if (details && card) {
         e.preventDefault();
-        onCardActivate(card);
+        open(card.getAttribute(idAttr));
         return;
       }
-      if (card) onCardActivate(card);
+      if (card) open(card.getAttribute(idAttr));
     });
 
     target.addEventListener("keydown", (e) => {
       if (e.target.closest("[data-card-link], [data-details]")) return;
-      const card = e.target.closest(".project-card");
+      const card = e.target.closest(cardSelector);
       if (!card) return;
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
-        onCardActivate(card);
+        open(card.getAttribute(idAttr));
       }
     });
   }
 
+  function bindModal(backdrop, modal) {
+    if (!backdrop || !modal) return;
+
+    backdrop.addEventListener("click", (e) => {
+      if (e.target === backdrop) closeModal();
+    });
+
+    const closeBtn = modal.querySelector(".modal-close");
+    if (closeBtn) closeBtn.addEventListener("click", closeModal);
+  }
+
   if (grid) {
-    renderCards(grid, projects, "No projects listed yet.");
-    bindCardGrid(grid);
+    renderCards(grid, projects, "No projects listed yet.", cardHtml);
+    bindCardGrid(grid, {
+      cardSelector: ".project-card",
+      idAttr: "data-project-id",
+      open: openProjectModal,
+    });
   }
 
   if (challengeGrid) {
-    renderCards(challengeGrid, challenges, "No coding challenges listed yet.");
-    bindCardGrid(challengeGrid);
+    renderCards(
+      challengeGrid,
+      challenges,
+      "No coding challenges listed yet.",
+      challengeCardHtml
+    );
+    bindCardGrid(challengeGrid, {
+      cardSelector: ".project-card",
+      idAttr: "data-challenge-id",
+      open: openChallengeModal,
+    });
   }
 
   /* Cards are injected after first paint, so hash targets such as
@@ -188,38 +295,33 @@
     if (hashTarget) hashTarget.scrollIntoView();
   }
 
-  if (backdrop && modal) {
-    backdrop.addEventListener("click", (e) => {
-      if (e.target === backdrop) closeModal();
-    });
+  bindModal(projectBackdrop, projectModal);
+  bindModal(challengeBackdrop, challengeModal);
 
-    modal.querySelector(".modal-close").addEventListener("click", closeModal);
-
-    document.addEventListener("keydown", (e) => {
-      if (!backdrop.classList.contains("is-open")) return;
-      if (e.key === "Escape") {
+  document.addEventListener("keydown", (e) => {
+    if (!activeBackdrop || !activeBackdrop.classList.contains("is-open")) return;
+    if (e.key === "Escape") {
+      e.preventDefault();
+      closeModal();
+      return;
+    }
+    if (e.key === "Tab" && activeModal) {
+      focusable = getFocusable(activeModal);
+      if (!focusable.length) {
         e.preventDefault();
-        closeModal();
         return;
       }
-      if (e.key === "Tab") {
-        focusable = getFocusable(modal);
-        if (!focusable.length) {
-          e.preventDefault();
-          return;
-        }
-        const first = focusable[0];
-        const last = focusable[focusable.length - 1];
-        if (e.shiftKey && document.activeElement === first) {
-          e.preventDefault();
-          last.focus();
-        } else if (!e.shiftKey && document.activeElement === last) {
-          e.preventDefault();
-          first.focus();
-        }
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
       }
-    });
-  }
+    }
+  });
 
   /* Mobile nav */
   if (navToggle && navList) {

@@ -629,6 +629,23 @@ a:hover {
   min-width: 3.5rem;
 }
 
+/* One main card in Coding Challenges; same card width as Personal Projects. */
+.challenge-grid--single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 640px) {
+  .challenge-grid--single {
+    grid-template-columns: minmax(0, calc((100% - 1.25rem) / 2));
+  }
+}
+
+@media (min-width: 960px) {
+  .challenge-grid--single {
+    grid-template-columns: minmax(0, calc((100% - 2.5rem) / 3));
+  }
+}
+
 /* —— Tech —— */
 .tech-groups {
   display: grid;
@@ -809,12 +826,14 @@ a:hover {
   padding: 1rem;
   opacity: 0;
   visibility: hidden;
+  pointer-events: none;
   transition: opacity 0.28s var(--ease), visibility 0.28s;
 }
 
 .modal-backdrop.is-open {
   opacity: 1;
   visibility: visible;
+  pointer-events: auto;
 }
 
 @media (min-width: 640px) {
@@ -894,6 +913,47 @@ a:hover {
   display: flex;
   flex-wrap: wrap;
   gap: 0.6rem;
+}
+
+.modal--challenge {
+  width: min(100%, 40rem);
+  max-height: min(92vh, 52rem);
+}
+
+.challenge-versions {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.challenge-version {
+  padding: 0.95rem 1rem 1.05rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.modal .challenge-version-title {
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin: 0 0 0.3rem;
+}
+
+.challenge-version-copy {
+  margin: 0 0 0.65rem;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.challenge-version .badges {
+  margin-bottom: 0.85rem;
+}
+
+.challenge-version .modal-actions {
+  margin-top: 0;
 }
 
 body.modal-open {

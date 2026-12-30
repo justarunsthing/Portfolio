@@ -116,59 +116,47 @@ window.PORTFOLIO_PROJECTS = [
 ];
 
 /**
- * Coding challenge data, rendered in the Coding Challenges section.
- * Same shape as PORTFOLIO_PROJECTS. imageFit: "contain" keeps a square logo intact.
+ * Coding challenge groups for the Coding Challenges section.
+ * One card per group. Clicking the card opens a modal with each version.
+ * versions[]: name, oneLiner, liveUrl, githubUrl, optional tech[]
+ * imageFit: "contain" keeps a square logo intact.
  */
 window.PORTFOLIO_CHALLENGES = [
   {
-    id: "fizzbuzz-js",
-    name: "FizzBuzz — JavaScript",
-    oneLiner: "FizzBuzz in the browser with JavaScript.",
+    id: "fizzbuzz",
+    name: "FizzBuzz",
+    oneLiner: "Open the JavaScript, ASP.NET Core MVC, and Blazor WebAssembly versions.",
     description:
-      "FizzBuzz implemented in JavaScript. Open the live app or the GitHub source.",
-    highlights: [
-      "JavaScript implementation of FizzBuzz",
-      "Live on Render",
-    ],
-    tech: ["JavaScript"],
-    liveUrl: "https://justarunsthing-fizzbuzz.onrender.com/",
-    githubUrl: "https://github.com/justarunsthing/FizzBuzz",
+      "FizzBuzz implemented three ways — JavaScript, ASP.NET Core MVC, and Blazor WebAssembly.",
+    tech: ["JavaScript", "ASP.NET Core", "Blazor WASM"],
     image: "assets/fizzbuzz-logo.png",
     imageAlt: "FizzBuzz app logo with bubbles and the FizzBuzz wordmark",
     imageFit: "contain",
-  },
-  {
-    id: "fizzbuzz-mvc",
-    name: "FizzBuzz — MVC",
-    oneLiner: "FizzBuzz as an ASP.NET Core MVC app.",
-    description:
-      "FizzBuzz implemented with ASP.NET Core MVC. Open the live app or the GitHub source.",
-    highlights: [
-      "ASP.NET Core MVC implementation of FizzBuzz",
-      "Live on Render",
+    versions: [
+      {
+        id: "fizzbuzz-js",
+        name: "JavaScript",
+        oneLiner: "FizzBuzz in the browser with JavaScript.",
+        tech: ["JavaScript"],
+        liveUrl: "https://justarunsthing-fizzbuzz.onrender.com/",
+        githubUrl: "https://github.com/justarunsthing/FizzBuzz",
+      },
+      {
+        id: "fizzbuzz-mvc",
+        name: "ASP.NET Core MVC",
+        oneLiner: "FizzBuzz as an ASP.NET Core MVC app.",
+        tech: ["ASP.NET Core", "MVC"],
+        liveUrl: "https://justarunsthing-fizzbuzz-mvc.onrender.com/",
+        githubUrl: "https://github.com/justarunsthing/FizzBuzzMVC",
+      },
+      {
+        id: "fizzbuzz-blazor",
+        name: "Blazor WebAssembly",
+        oneLiner: "FizzBuzz as a Blazor WebAssembly app.",
+        tech: ["Blazor WASM", ".NET"],
+        liveUrl: "https://justarunsthing-fizzbuzz-blazor.onrender.com/",
+        githubUrl: "https://github.com/justarunsthing/FizzBuzzBlazor",
+      },
     ],
-    tech: ["ASP.NET Core", "MVC"],
-    liveUrl: "https://justarunsthing-fizzbuzz-mvc.onrender.com/",
-    githubUrl: "https://github.com/justarunsthing/FizzBuzzMVC",
-    image: "assets/fizzbuzz-logo.png",
-    imageAlt: "FizzBuzz app logo with bubbles and the FizzBuzz wordmark",
-    imageFit: "contain",
-  },
-  {
-    id: "fizzbuzz-blazor",
-    name: "FizzBuzz — Blazor",
-    oneLiner: "FizzBuzz as a Blazor WebAssembly app.",
-    description:
-      "FizzBuzz implemented with Blazor WebAssembly. Open the live app or the GitHub source.",
-    highlights: [
-      "Blazor WebAssembly implementation of FizzBuzz",
-      "Live on Render",
-    ],
-    tech: ["Blazor WASM", ".NET"],
-    liveUrl: "https://justarunsthing-fizzbuzz-blazor.onrender.com/",
-    githubUrl: "https://github.com/justarunsthing/FizzBuzzBlazor",
-    image: "assets/fizzbuzz-logo.png",
-    imageAlt: "FizzBuzz app logo with bubbles and the FizzBuzz wordmark",
-    imageFit: "contain",
   },
 ];

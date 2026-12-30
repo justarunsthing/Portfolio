@@ -113,7 +113,7 @@
               FizzBuzz implemented three ways — JavaScript, ASP.NET Core MVC, and Blazor WebAssembly.
             </p>
           </div>
-          <div class="project-grid challenge-grid" id="challenge-grid">
+          <div class="project-grid challenge-grid challenge-grid--single" id="challenge-grid">
             <noscript>
               <p>
                 Enable JavaScript to browse challenge details, or open
@@ -388,6 +388,28 @@
             >GitHub</a
           >
         </div>
+      </div>
+    </div>
+
+    <div
+      class="modal-backdrop"
+      id="challenge-modal"
+      role="presentation"
+      aria-hidden="true"
+    >
+      <div
+        class="modal modal--challenge"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="challenge-modal-title"
+        tabindex="-1"
+      >
+        <button type="button" class="modal-close" aria-label="Close dialog">
+          ×
+        </button>
+        <h2 id="challenge-modal-title">FizzBuzz</h2>
+        <p class="modal-desc" id="challenge-modal-desc"></p>
+        <div class="challenge-versions" id="challenge-modal-versions"></div>
       </div>
     </div>
 
