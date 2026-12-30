@@ -25,10 +25,10 @@ Then visit `http://127.0.0.1:5173` (default port in `serve.js`).
 
 | File | Role |
 | --- | --- |
-| `index.html` | Profile, Projects, Experience, Tech Stack, Education, Contact |
+| `index.html` | Profile, Projects, Coding Challenges, Experience, Tech Stack, Education, Contact |
 | `contact.html` | Redirect to `index.html#contact` |
 | `css/styles.css` | Layout and theme |
-| `js/projects.js` | **Project data** (edit this to add work) |
+| `js/projects.js` | **Project and coding-challenge data** (edit this to add work) |
 | `js/main.js` | Cards, modal, nav |
 | `assets/` | Project card screenshots (JPG) + branding |
 | `assets/branding/` | AP mark, wordmark, optional pixel mark |
@@ -70,3 +70,6 @@ Any static host works: GitHub Pages, Netlify, Vercel, Azure Static Web Apps. Pub
 - NorthlineDesk: https://nldesk-nar6kqrn.azurewebsites.net/Match.aspx?invoice=INV-1001
 - Blog: https://justarunsthing-tech-blog.onrender.com
 - MoviePro: https://justarunsthing-moviepro.netlify.app/
+- FizzBuzz (JavaScript): https://justarunsthing-fizzbuzz.onrender.com/
+- FizzBuzz (MVC): https://justarunsthing-fizzbuzz-mvc.onrender.com/
+- FizzBuzz (Blazor): https://justarunsthing-fizzbuzz-blazor.onrender.com/
