@@ -2,25 +2,6 @@
 
 Static portfolio site (HTML, CSS, a little JavaScript). No build step.
 
-## Open locally
-
-**Option A — file URL**
-
-1. Open `index.html` in a browser (double-click, or drag into Chrome/Edge/Firefox).
-2. Contact is the `#contact` section on the same page (nav **Contact**, or `contact.html` redirects there).
-
-**Option B — tiny local server** (useful if you want a real `http://` origin)
-
-From this folder (Node.js):
-
-```powershell
-node serve.js .
-```
-
-Or with any static server, e.g. `npx serve` / `python -m http.server 5173`.
-
-Then visit `http://127.0.0.1:5173` (default port in `serve.js`).
-
 ## Site map
 
 | File | Role |
