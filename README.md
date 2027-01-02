@@ -1,6 +1,6 @@
 # Arun Pun — Portfolio
 
-Static portfolio site (HTML, CSS, a little JavaScript). No build step.
+Static portfolio site (HTML, CSS, a little JavaScript).
 
 ## Site map
 
